@@ -15,6 +15,8 @@
   --tinte: #1b2a6b;
   --blau: #0a63d1;
   --blau-dunkel: #084fa8;
+  --rot: #c81e35;
+  --rot-dunkel: #a3162a;
   --rand: clamp(20px, 5vw, 64px);
 }
 
@@ -50,6 +52,8 @@ p { margin: 0; text-wrap: pretty; }
 .kopf nav a { color: var(--leise); text-decoration: none; padding-block: 8px; }
 .kopf nav a:hover { color: var(--text); }
 .kopf nav .knopf, .kopf nav .knopf:hover { padding: 10px 20px; color: #fff; }
+.kopf nav .rot { margin-left: -16px; background: var(--rot); }
+.kopf nav .rot:hover { background: var(--rot-dunkel); }
 
 /* Einstieg auf kariertem Papier */
 .einstieg { position: relative; padding-bottom: clamp(72px, 10vw, 136px); }
@@ -115,23 +119,27 @@ p { margin: 0; text-wrap: pretty; }
 .adresse:hover { color: #d3daf2; }
 .feedback :focus-visible { outline-color: #fff; }
 
+/* Disclaimer */
+.disclaimer { background: #fdf2f3; padding-block: clamp(48px, 7vw, 88px); }
+.disclaimer .innen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(36px, 5vw, 72px); }
+.disclaimer h2 { color: var(--rot); }
+.disclaimer p + p { margin-top: 16px; }
+
 .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 32px; font-size: 16px; color: var(--leise); }
 
 @media (max-width: 860px) {
-  .funktion, .mehr, .holen .innen, .feedback .innen { grid-template-columns: minmax(0, 1fr); }
+  .funktion, .mehr, .holen .innen, .feedback .innen, .disclaimer .innen { grid-template-columns: minmax(0, 1fr); }
   .funktion { align-items: start; }
   .adresse { justify-self: start; }
+  .kopf { flex-wrap: wrap; gap: 4px 20px; }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
   .einstieg .unter { font-size: 18px; }
   .liste { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .kopf { flex-wrap: wrap; gap: 4px 20px; }
-  .kopf nav { gap: 18px; }
+  .kopf nav { display: grid; grid-template-columns: auto auto; gap: 6px 12px; }
+  .kopf nav .knopf, .kopf nav .knopf:hover { text-align: center; }
+  .kopf nav .rot { margin-left: 0; }
   .fenster { border-radius: 10px; }
-}
-@media (max-width: 400px) {
-  .kopf nav { flex-wrap: wrap; gap: 8px 12px; font-size: 15px; }
-  .kopf nav .knopf, .kopf nav .knopf:hover { padding: 9px 13px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
