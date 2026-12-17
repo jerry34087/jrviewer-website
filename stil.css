@@ -125,6 +125,14 @@ p { margin: 0; text-wrap: pretty; }
 .disclaimer h2 { color: var(--rot); }
 .disclaimer p + p { margin-top: 16px; }
 
+/* Seite mit viel Text */
+.text { max-width: calc(44em + 2 * var(--rand)); margin-inline: max(0px, (100vw - 1240px) / 2) auto; padding-block: clamp(32px, 5vw, 64px); }
+.text h1 { font-size: clamp(36px, 5vw, 56px); }
+.text h2 { font-size: 22px; margin-top: 40px; }
+.text p { margin-top: 12px; }
+.text .stand { color: var(--leise); }
+.text .stand + p { margin-top: 28px; font-weight: 650; }
+
 .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 32px; font-size: 16px; color: var(--leise); }
 
 @media (max-width: 860px) {
