@@ -46,9 +46,10 @@ p { margin: 0; text-wrap: pretty; }
 .kopf { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; }
 .marke { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
 .marke img { width: 32px; height: 32px; }
-.kopf nav { display: flex; gap: 28px; font-size: 16px; }
+.kopf nav { display: flex; align-items: center; gap: 28px; font-size: 16px; }
 .kopf nav a { color: var(--leise); text-decoration: none; padding-block: 8px; }
 .kopf nav a:hover { color: var(--text); }
+.kopf nav .knopf, .kopf nav .knopf:hover { padding: 10px 20px; color: #fff; }
 
 /* Einstieg auf kariertem Papier */
 .einstieg { position: relative; padding-bottom: clamp(72px, 10vw, 136px); }
@@ -128,5 +129,9 @@ p { margin: 0; text-wrap: pretty; }
   .kopf { flex-wrap: wrap; gap: 4px 20px; }
   .kopf nav { gap: 18px; }
   .fenster { border-radius: 10px; }
+}
+@media (max-width: 400px) {
+  .kopf nav { flex-wrap: wrap; gap: 8px 12px; font-size: 15px; }
+  .kopf nav .knopf, .kopf nav .knopf:hover { padding: 9px 13px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
